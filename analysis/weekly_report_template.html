@@ -1,0 +1,142 @@
+<title>卡子家·省钱周报</title>
+<style>
+:root{
+  --bg:#FDFBF7; --card:#FFFFFF; --ink:#37322A; --muted:#8A8378; --line:#EFE7D9;
+  --accent:#D97730; --fresh:#2E9E8A; --fresh-soft:#E4F3EF; --accent-soft:#FAEDE1;
+  --warn:#C94F32; --track:#F3EBDD;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#201C17; --card:#2A251E; --ink:#F0EAE0; --muted:#A79E90; --line:#3A342B;
+    --accent:#E89150; --fresh:#4FB8A5; --fresh-soft:#243B36; --accent-soft:#3D2E20;
+    --warn:#E07B5F; --track:#3A342B; }
+}
+:root[data-theme="dark"]{ --bg:#201C17; --card:#2A251E; --ink:#F0EAE0; --muted:#A79E90; --line:#3A342B;
+  --accent:#E89150; --fresh:#4FB8A5; --fresh-soft:#243B36; --accent-soft:#3D2E20;
+  --warn:#E07B5F; --track:#3A342B; }
+:root[data-theme="light"]{ --bg:#FDFBF7; --card:#FFFFFF; --ink:#37322A; --muted:#8A8378; --line:#EFE7D9;
+  --accent:#D97730; --fresh:#2E9E8A; --fresh-soft:#E4F3EF; --accent-soft:#FAEDE1;
+  --warn:#C94F32; --track:#F3EBDD; }
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 64px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+h1{font-size:24px;margin:4px 0 2px;text-wrap:balance}
+.period{font-size:13px;color:var(--muted);margin-bottom:24px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;margin-bottom:14px}
+.hero .num{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1}
+.hero .num small{font-size:18px;font-weight:500;color:var(--muted)}
+.verdict{display:inline-flex;align-items:center;gap:6px;background:var(--fresh-soft);color:var(--fresh);
+  font-size:13px;font-weight:600;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.verdict.bad{background:var(--accent-soft);color:var(--warn)}
+.verdict .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.hero p{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.hero p b{color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tile .label{font-size:12px;color:var(--muted);margin-bottom:4px}
+.tile .val{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.tile .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.tile .val.good{color:var(--fresh)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:14px}
+h2{font-size:15px;margin:0 0 4px}
+.h2sub{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+.commit{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.commit:first-of-type{border-top:none;padding-top:2px}
+.commit .name{font-size:14px;font-weight:600}
+.commit .base{font-size:12px;color:var(--muted)}
+.commit .stat{font-size:13px;font-variant-numeric:tabular-nums;text-align:right;align-self:center}
+.commit .stat b{color:var(--fresh)}
+.commit .stat b.over{color:var(--warn)}
+.barwrap{grid-column:1/-1;height:8px;border-radius:4px;background:var(--track);overflow:hidden;margin-top:2px}
+.bar{height:100%;border-radius:4px;background:var(--fresh);min-width:2px}
+.bar.over{background:var(--warn)}
+.bar.zero{background:transparent;min-width:0}
+.meter{margin-top:6px}
+.meter .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.meter .track{height:12px;border-radius:6px;background:var(--track);position:relative;overflow:hidden}
+.meter .fill{position:absolute;left:0;top:0;bottom:0;width:$month_pct%;background:var(--accent);border-radius:6px}
+.meter .mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.55;left:$time_pct%}
+.meter .cap{font-size:12px;color:var(--muted);margin-top:6px}
+.cat{display:grid;grid-template-columns:88px 1fr auto;gap:10px;align-items:center;padding:6px 0;font-size:13.5px}
+.cat .cbar{height:14px;border-radius:4px;background:var(--accent);opacity:.92}
+.cat .amt{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px}
+.news{padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
+.news:first-of-type{border-top:none;padding-top:2px}
+.news b{display:block;font-size:13.5px}
+.news span{font-size:12.5px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+.tblwrap{overflow-x:auto}
+th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:500;letter-spacing:.06em;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:11px;border-radius:999px;padding:1px 8px;background:var(--accent-soft);color:var(--accent)}
+footer{font-size:12px;color:var(--muted);text-align:center;margin-top:28px}
+footer p{margin:4px 0}
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">卡子家 · 省钱周报 · 第 $issue 期</div>
+  <h1>$headline</h1>
+  <div class="period">$period · 数据源：账单 + 截图速记（每周日 21:00 自动更新）</div>
+
+  <div class="hero">
+    <div class="verdict$verdict_cls"><span class="dot"></span>$verdict</div>
+    <div class="num">¥$month_spent <small>/ 本月已记录</small></div>
+    <p>本周 $week_n 笔 <b>¥$week_spent</b>（环比上周 $wow）。$top_line</p>
+  </div>
+
+  <div class="grid2">
+    <div class="tile">
+      <div class="label">距全月安全上限</div>
+      <div class="val good">还剩 ¥$remain</div>
+      <div class="sub">上限 ¥$month_cap · 底线=月净存 ¥8,000</div>
+    </div>
+    <div class="tile">
+      <div class="label">对比上月同期（前 $day_of_month 天）</div>
+      <div class="val good">$mom</div>
+      <div class="sub">上月同期 ¥$lastm_same · 本月账单未全导，降幅偏乐观</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>🎯 $month_num月承诺卡</h2>
+    <p class="h2sub">事前承诺 + 频次约束 · 目标默认延续下月</p>
+$commit_rows
+  </section>
+
+  <section>
+    <h2>离净存底线还有多远</h2>
+    <p class="h2sub">每月净存 ¥8,000 才踩住「2年存100万」的轨道</p>
+    <div class="meter">
+      <div class="row"><span>已记录支出 ¥$month_spent（$month_pct%）</span><span>安全上限 ¥$month_cap</span></div>
+      <div class="track"><div class="fill"></div><div class="mark" title="时间进度参考线"></div></div>
+      <div class="cap">竖线 = 时间进度（$day_of_month/$days_in_month 天，$time_pct%）。支出条落后于时间线 = 花得比日历慢，是好事。</div>
+    </div>
+  </section>
+$news_section
+  <section>
+    <h2>钱花去哪了（本周）</h2>
+    <p class="h2sub">按分类 · ¥$week_spent</p>
+$cat_rows
+  </section>
+
+  <section>
+    <h2>本周明细</h2>
+    <p class="h2sub">$week_n 笔 · 按金额排序，小额已合并</p>
+    <div class="tblwrap">
+      <table>
+        <tr><th>日期</th><th>商户</th><th class="r">金额</th><th>备注</th></tr>
+$detail_rows
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>$footer_hint</p>
+    <p>每周日 21:00 自动更新 · 承诺卡机制：事前承诺（SMarT）· 归因周报（Monarch）· 当下拦截（速记回执）</p>
+  </footer>
+</div>

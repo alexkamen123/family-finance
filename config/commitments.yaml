@@ -1,0 +1,35 @@
+# 承诺卡配置：每月额度与统计规则。改额度只改这里，weekly_review.py 自动生效。
+# kind: count=按次数承诺(cap_count 为主、cap_amount 兜底) / amount=按金额承诺
+# rule: weekly_review.py 内置的统计规则名
+month_spend_cap: 12000   # 全月支出安全上限（净存底线¥8,000 推算，周报"距底线"用）
+items:
+  - key: dacan
+    name: 大餐 单笔≥200
+    kind: count
+    cap_count: 3
+    cap_amount: 1500
+    baseline: 3256
+    note: 旧习惯 5次/月 ¥3,000
+    rule: dining_ge_200        # 分类=餐饮 且 ≥200 且 子类不含食材 且 非山姆/沃尔玛
+  - key: fumei
+    name: 服饰+美妆（家庭）
+    kind: amount
+    cap_amount: 2000
+    baseline: 3301
+    note: 旧习惯 家庭¥3,000/月（户主A6月¥500）
+    rule: category_fumei       # 分类=服饰美妆（含境外子类）
+  - key: sam
+    name: 山姆/囤货
+    kind: amount
+    cap_amount: 800
+    baseline: 687
+    note: 6月¥1,200创新高 · 按金额管不限次数
+    rule: merchant_sam         # 商户含 山姆/沃尔玛
+  - key: cishen
+    name: 刺身
+    kind: count
+    cap_count: 1
+    cap_amount: 450
+    baseline: 430
+    note: 旧习惯 希灵三文鱼 1.3次/月
+    rule: merchant_cishen      # 商户含 希灵/刺身 或 子类含 刺身

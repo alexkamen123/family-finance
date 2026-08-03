@@ -1,0 +1,12 @@
+{
+  "name": "卡子家 · 家庭财务",
+  "short_name": "家庭财务",
+  "description": "两人家庭财务大脑：花了多少 / 存下多少 / 该怎么调",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

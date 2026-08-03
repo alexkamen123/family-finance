@@ -1,0 +1,27 @@
+# 复制为 config.yaml 后填入真实值。config.yaml 不进 git（含密钥）。
+
+family:
+  members: [户主A, 户主B]
+  savings_goal_cny: 100000      # 年度存钱目标（北极星指标），按需调整
+
+# 飞书 Bitable（主库）—— 沿用现有账单表
+lark:
+  app_token: YOUR_BASE_APP_TOKEN
+  table_id: tblYOUR_TABLE_ID
+  app_id: ""                    # 飞书自建应用凭证
+  app_secret: ""
+
+# 模型路由：Claude 主，DeepSeek 兜底（文本类）
+llm:
+  primary: claude               # 走 Claude Code 自带额度
+  fallback: deepseek
+  deepseek:
+    base_url: https://api.deepseek.com
+    api_key: ""                 # 从 .openclaw 配置迁移
+    model: deepseek-chat
+  # 图片 OCR 兜底：DeepSeek 不支持识图，额度耗尽时降级本地
+  ocr_fallback: macos_vision
+
+paths:
+  db: data/finance.db
+  legacy_assets_db: $HOME/.openclaw/workspace/family_assets.db

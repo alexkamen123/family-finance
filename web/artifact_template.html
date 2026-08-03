@@ -1,0 +1,290 @@
+<!-- 卡子家财务 Artifact 模板。web/build_artifact.py 会把 __DATA_JSON__ 替换成 data.json 内容。
+     真实数据只进构建产物(work/，gitignore)，模板本身无隐私可入库。 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卡子家 · 家庭财务</title>
+<style>
+  :root{
+    --bg:#F6F7F4; --surface:#FFFFFF; --surface2:#EEF1EC; --line:#DDE2DA;
+    --ink:#1C2430; --sub:#5C6675; --faint:#8B94A3;
+    --good:#1E9E6F; --plan:#3B77D8; --warn:#A87718; --risk:#C74E4E;
+    --good-bg:rgba(30,158,111,.12); --warn-bg:rgba(168,119,24,.13); --risk-bg:rgba(199,78,78,.12);
+    --shadow:0 1px 3px rgba(28,36,48,.08);
+  }
+  @media (prefers-color-scheme: dark){ :root{
+    --bg:#0F1420; --surface:#1A2130; --surface2:#232B3E; --line:#2E3750;
+    --ink:#E9EDF6; --sub:#99A2B8; --faint:#6B7590;
+    --good:#279C6C; --plan:#3F78DE; --warn:#B37F24; --risk:#CE4F4F;
+    --good-bg:rgba(39,156,108,.18); --warn-bg:rgba(179,127,36,.18); --risk-bg:rgba(206,79,79,.16);
+    --shadow:0 2px 8px rgba(0,0,0,.3);
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0F1420; --surface:#1A2130; --surface2:#232B3E; --line:#2E3750;
+    --ink:#E9EDF6; --sub:#99A2B8; --faint:#6B7590;
+    --good:#279C6C; --plan:#3F78DE; --warn:#B37F24; --risk:#CE4F4F;
+    --good-bg:rgba(39,156,108,.18); --warn-bg:rgba(179,127,36,.18); --risk-bg:rgba(206,79,79,.16);
+    --shadow:0 2px 8px rgba(0,0,0,.3);
+  }
+  :root[data-theme="light"]{
+    --bg:#F6F7F4; --surface:#FFFFFF; --surface2:#EEF1EC; --line:#DDE2DA;
+    --ink:#1C2430; --sub:#5C6675; --faint:#8B94A3;
+    --good:#1E9E6F; --plan:#3B77D8; --warn:#A87718; --risk:#C74E4E;
+    --good-bg:rgba(30,158,111,.12); --warn-bg:rgba(168,119,24,.13); --risk-bg:rgba(199,78,78,.12);
+    --shadow:0 1px 3px rgba(28,36,48,.08);
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);margin:0;
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.5}
+  .wrap{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+  header h1{font-size:22px;font-weight:700;margin:0;letter-spacing:.3px;text-wrap:balance}
+  header .meta{color:var(--sub);font-size:13px;margin-top:4px}
+  .grid{display:grid;gap:14px;margin-top:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g-chart{grid-template-columns:2fr 3fr}
+  @media (max-width:760px){.g2,.g-chart{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+  .label{font-size:12px;color:var(--sub);font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+  .num{font-variant-numeric:tabular-nums}
+  .big{font-size:34px;font-weight:750;letter-spacing:.2px;margin-top:6px}
+  .big .unit{font-size:17px;color:var(--sub);font-weight:600;margin-right:2px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+  .pill.up{background:var(--good-bg);color:var(--good)} .pill.down{background:var(--risk-bg);color:var(--risk)}
+  .pill.flat{background:var(--warn-bg);color:var(--warn)}
+  .sub-metrics{display:flex;gap:22px;margin-top:12px;flex-wrap:wrap}
+  .sub-metrics .k{font-size:12px;color:var(--sub)} .sub-metrics .v{font-size:16px;font-weight:700;margin-top:1px}
+  .sectitle{font-size:13px;font-weight:700;color:var(--sub);letter-spacing:2.5px;margin:30px 4px 0}
+  /* 100w 进度 */
+  .track{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-top:14px}
+  .fill{height:100%;border-radius:999px;background:var(--good);transition:width .6s ease}
+  @media (prefers-reduced-motion: reduce){.fill{transition:none}}
+  .cap{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub);margin-top:8px}
+  /* 分类条 */
+  .cat{margin-top:12px}
+  .cat .row{font-size:13.5px;margin-bottom:4px}
+  .cat .amt{color:var(--sub)}
+  .bar{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:var(--good);border-radius:4px}
+  /* 大额列表 */
+  .tx{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;padding:8px 0;border-bottom:1px solid var(--line);gap:12px}
+  .tx:last-child{border:0}
+  .tx .d{color:var(--faint);font-size:12px;margin-left:8px}
+  .tx .a{font-weight:700;white-space:nowrap}
+  /* 告警 */
+  .alert{display:flex;gap:10px;padding:12px 14px;border-radius:10px;margin-top:10px;font-size:13.5px;background:var(--surface)}
+  .alert::before{content:"";width:3px;border-radius:2px;flex:none}
+  .alert.danger::before{background:var(--risk)} .alert.warn::before{background:var(--warn)} .alert.info::before{background:var(--good)}
+  .alert .tag{font-weight:700;flex:none}
+  .alert.danger .tag{color:var(--risk)} .alert.warn .tag{color:var(--warn)} .alert.info .tag{color:var(--good)}
+  /* 图表 */
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  svg text{font-family:inherit}
+  .chart-wrap{overflow-x:auto}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--sub)}
+  .legend .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:baseline}
+  .tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;
+    padding:5px 9px;border-radius:7px;opacity:0;transition:opacity .12s;z-index:9;white-space:nowrap}
+  footer{color:var(--faint);font-size:12px;text-align:center;margin-top:40px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--plan);outline-offset:2px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>卡子家 · 家庭财务</h1>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="row"><span class="label">北极星 · 净资产</span><span class="pill" id="nw-pill"></span></div>
+      <div class="big num"><span class="unit">¥</span><span id="networth"></span></div>
+      <div class="sub-metrics">
+        <div><div class="k" id="nw-range"></div><div class="v num" id="nw-change"></div></div>
+        <div><div class="k">剔一次性后（真实储蓄）</div><div class="v num" id="nw-underlying"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row"><span class="label">🎯 2 年存够 100 万</span><span class="pill" id="goal-pill"></span></div>
+      <div class="track"><div class="fill" id="goal-fill" style="width:2%"></div></div>
+      <div class="cap num"><span id="goal-now"></span><span id="goal-target"></span></div>
+      <div class="cap" id="goal-plan-note" style="margin-top:4px"></div>
+    </div>
+  </div>
+
+  <div class="sectitle">存 下 多 少</div>
+  <div class="grid g-chart">
+    <div class="card">
+      <div class="row"><span class="label">净资产趋势</span></div>
+      <div class="chart-wrap" id="trend" style="margin-top:14px"></div>
+    </div>
+    <div class="card">
+      <div class="row"><span class="label">通往 100 万 · 年终奖三档</span></div>
+      <div class="chart-wrap" id="scenarios" style="margin-top:14px"></div>
+      <div class="legend" id="sc-legend"></div>
+    </div>
+  </div>
+
+  <div class="sectitle">花 了 多 少</div>
+  <div class="grid g2">
+    <div class="card">
+      <div class="row"><span class="label" id="spend-month"></span>
+        <span class="big num" style="font-size:22px;margin:0"><span class="unit">¥</span><span id="spend-total"></span></span></div>
+      <div id="cats"></div>
+    </div>
+    <div class="card">
+      <span class="label">本月大额 TOP</span>
+      <div id="top" style="margin-top:6px"></div>
+    </div>
+  </div>
+
+  <div class="sectitle">该 怎 么 调</div>
+  <div id="alerts"></div>
+
+  <footer>本页由 family-finance/web/build_artifact.py 从本地 finance.db 快照生成 · 每次盘点后重新发布</footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const DATA = __DATA_JSON__;
+const fmt = n => Math.round(n).toLocaleString('zh-CN');
+const sign = v => (v>=0?'+':'−') + fmt(Math.abs(v));
+const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SC_COLOR = ['var(--plan)','var(--warn)','var(--risk)'];  // base/mid/zero 三档
+
+(function render(){
+  const d = DATA, s = d.savings, nc = s.networth_change, gp = s.goal_plan;
+  document.getElementById('meta').textContent = '数据快照 ' + d.generated_at + ' · 私有页面';
+
+  // 净资产
+  document.getElementById('networth').textContent = fmt(s.latest_net);
+  if (nc){
+    const up = nc.change >= 0;
+    const pill = document.getElementById('nw-pill');
+    pill.textContent = '本期 ' + sign(nc.change);
+    pill.className = 'pill ' + (up ? 'up' : 'down');
+    document.getElementById('nw-range').textContent = nc.from + ' → ' + nc.to + '（' + nc.days + '天）';
+    const ch = document.getElementById('nw-change');
+    ch.textContent = sign(nc.change); ch.style.color = up ? 'var(--good)' : 'var(--risk)';
+    const u = document.getElementById('nw-underlying');
+    u.textContent = sign(nc.underlying_change);
+    u.style.color = nc.underlying_change >= 0 ? 'var(--good)' : 'var(--risk)';
+  }
+
+  // 100w 目标
+  if (gp && gp.status){
+    const st = gp.status, ok = st.ahead;
+    const pill = document.getElementById('goal-pill');
+    pill.textContent = st.diff === 0 ? '在起跑线' : (ok ? '领先 ¥' + fmt(st.diff) : '落后 ¥' + fmt(-st.diff));
+    pill.className = 'pill ' + (st.diff === 0 ? 'flat' : ok ? 'up' : 'down');
+    document.getElementById('goal-fill').style.width = Math.max(2, Math.min(100, st.progress_pct)) + '%';
+    document.getElementById('goal-now').textContent = '当前 ¥' + fmt(st.actual_net) + '（' + st.progress_pct + '%）';
+    document.getElementById('goal-target').textContent = '目标 ¥100万 · ' + gp.deadline.slice(0,7);
+    document.getElementById('goal-plan-note').textContent =
+      '计划：月存 ¥' + fmt(gp.monthly_save) + ' + 年终奖 ¥' + fmt(gp.annual_bonus/10000) + '万';
+  }
+
+  // 支出
+  const sp = d.spend;
+  document.getElementById('spend-month').textContent = sp.month + ' 支出';
+  document.getElementById('spend-total').textContent = fmt(sp.total);
+  const shown = sp.by_category.slice(0,8);
+  const rest = sp.by_category.slice(8);
+  if (rest.length) shown.push({name:'其余'+rest.length+'类', amount:rest.reduce((a,c)=>a+c.amount,0), cnt:rest.reduce((a,c)=>a+c.cnt,0)});
+  const max = Math.max(...shown.map(c=>c.amount));
+  document.getElementById('cats').innerHTML = shown.map(c => `
+    <div class="cat"><div class="row"><span>${esc(c.name)} <span style="color:var(--faint);font-size:11.5px">×${c.cnt}</span></span>
+    <span class="amt num">¥${fmt(c.amount)}</span></div>
+    <div class="bar"><i style="width:${(c.amount/max*100).toFixed(0)}%"></i></div></div>`).join('');
+
+  document.getElementById('top').innerHTML = sp.top.map(t => `
+    <div class="tx"><span>${esc(t.merchant)||'—'}<span class="d">${esc(t.day)} ${esc(t.category)||''}</span></span>
+    <span class="a num">¥${fmt(t.amount)}</span></div>`).join('');
+
+  // 告警
+  const order = {danger:0, warn:1, info:2}, tag = {danger:'紧急', warn:'注意', info:'正常'};
+  document.getElementById('alerts').innerHTML = (d.alerts||[])
+    .sort((a,b)=>order[a.level]-order[b.level])
+    .map(a=>`<div class="alert ${a.level}"><span class="tag">${tag[a.level]}</span><span>${esc(a.message)}</span></div>`).join('');
+
+  document.getElementById('trend').innerHTML = trendChart(s.snapshots);
+  const scs = s.scenarios || [];
+  document.getElementById('scenarios').innerHTML = scenarioChart(scs, s.snapshots, gp ? gp.target : 1000000);
+  document.getElementById('sc-legend').innerHTML =
+    `<span><span class="dot" style="background:var(--good)"></span>实拍净资产</span>` +
+    scs.map((sc,i)=>`<span><span class="dot" style="background:${SC_COLOR[i]||'var(--sub)'}"></span>${esc(sc.label)} → ¥${fmt(sc.end_net/10000)}万${sc.hit?' ✓':' ✗'}</span>`).join('');
+  hookTips();
+})();
+
+// ── 净资产趋势：单序列折线 ──
+function trendChart(snaps){
+  if (!snaps || !snaps.length) return '<div style="color:var(--faint)">暂无快照</div>';
+  const W=380, H=190, PL=14, PR=14, PT=22, PB=24;
+  const vals = snaps.map(s=>s.net);
+  const lo = Math.min(...vals)*0.997, hi = Math.max(...vals)*1.003, span = (hi-lo)||1;
+  const x = i => snaps.length<2 ? W/2 : PL + i*(W-PL-PR)/(snaps.length-1);
+  const y = v => H-PB - (v-lo)/span*(H-PT-PB);
+  const pts = snaps.map((s,i)=>[x(i), y(s.net)]);
+  const path = pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const area = path + ` L ${x(snaps.length-1).toFixed(1)} ${H-PB} L ${x(0).toFixed(1)} ${H-PB} Z`;
+  const grid = [0,.5,1].map(t=>{const gy=(PT+t*(H-PT-PB)).toFixed(1);
+    return `<line x1="${PL}" y1="${gy}" x2="${W-PR}" y2="${gy}" stroke="var(--line)" stroke-width="1"/>`}).join('');
+  const dots = pts.map((p,i)=>`
+    <circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="var(--good)" stroke="var(--surface)" stroke-width="2"/>
+    <circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="12" fill="transparent" data-tip="${snaps[i].date} · ¥${fmt(snaps[i].net)}"/>
+    <text x="${p[0].toFixed(1)}" y="${(p[1]-10).toFixed(1)}" fill="var(--sub)" font-size="11" text-anchor="middle" class="num">${fmt(snaps[i].net/1000)}k</text>
+    <text x="${p[0].toFixed(1)}" y="${H-6}" fill="var(--faint)" font-size="10" text-anchor="middle">${snaps[i].date.slice(5)}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="净资产趋势折线图">
+    <defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--good)" stop-opacity=".18"/><stop offset="1" stop-color="var(--good)" stop-opacity="0"/></linearGradient></defs>
+    ${grid}<path d="${area}" fill="url(#tg)"/>
+    <path d="${path}" fill="none" stroke="var(--good)" stroke-width="2"/>${dots}</svg>`;
+}
+
+// ── 通往100万：年终奖三档虚线 vs 实拍实线 ──
+function scenarioChart(scs, snaps, target){
+  if (!scs || !scs.length || !scs[0].points || !scs[0].points.length)
+    return '<div style="color:var(--faint)">暂无目标线</div>';
+  const base = scs[0].points;
+  const W=560, H=230, PL=16, PR=52, PT=14, PB=24;
+  const t0 = new Date(base[0].date), t1 = new Date(base[base.length-1].date), tspan = (t1-t0)||1;
+  const xs = dt => PL + (new Date(dt)-t0)/tspan*(W-PL-PR);
+  const sn = (snaps||[]).filter(s=>new Date(s.date)>=t0);
+  const all = scs.flatMap(sc=>sc.points.map(p=>p.target_net)).concat(sn.map(s=>s.net)).concat([target]);
+  const lo = Math.min(...all)*0.99, hi = Math.max(...all)*1.01, vs = (hi-lo)||1;
+  const ys = v => H-PB - (v-lo)/vs*(H-PT-PB);
+  const gy = ys(target);
+  const lines = scs.map((sc,i)=>{
+    const col = SC_COLOR[i] || 'var(--sub)';
+    const dd = sc.points.map((p,j)=>(j?'L':'M')+xs(p.date).toFixed(1)+' '+ys(p.target_net).toFixed(1)).join(' ');
+    const ey = ys(sc.end_net);
+    return `<path d="${dd}" fill="none" stroke="${col}" stroke-width="${i===0?2:1.5}" stroke-dasharray="5 4" opacity="${i===0?.95:.75}"/>
+      <text x="${W-PR+4}" y="${(ey+3.5).toFixed(1)}" fill="${col}" font-size="11" class="num">${fmt(sc.end_net/10000)}万${sc.hit?'✓':'✗'}</text>`;
+  }).join('');
+  const ap = sn.map(s=>[xs(s.date), ys(s.net)]);
+  const apath = ap.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const adots = sn.map((s,i)=>`
+    <circle cx="${ap[i][0].toFixed(1)}" cy="${ap[i][1].toFixed(1)}" r="3.5" fill="var(--good)" stroke="var(--surface)" stroke-width="2"/>
+    <circle cx="${ap[i][0].toFixed(1)}" cy="${ap[i][1].toFixed(1)}" r="12" fill="transparent" data-tip="${s.date} 实拍 ¥${fmt(s.net)}"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="100万目标三档情景图">
+    <line x1="${PL}" y1="${gy.toFixed(1)}" x2="${W-PR}" y2="${gy.toFixed(1)}" stroke="var(--warn)" stroke-width="1" stroke-dasharray="2 3" opacity=".8"/>
+    <text x="${PL}" y="${(gy-5).toFixed(1)}" fill="var(--warn)" font-size="11">目标 ¥100万</text>
+    ${lines}
+    ${apath ? `<path d="${apath}" fill="none" stroke="var(--good)" stroke-width="2.5"/>` : ''}${adots}
+    <text x="${PL}" y="${H-4}" fill="var(--faint)" font-size="10">${base[0].month}</text>
+    <text x="${W-PR}" y="${H-4}" fill="var(--faint)" font-size="10" text-anchor="end">${base[base.length-1].month}</text>
+  </svg>`;
+}
+
+// ── 悬停提示 ──
+function hookTips(){
+  const tip = document.getElementById('tip');
+  document.querySelectorAll('[data-tip]').forEach(el=>{
+    el.addEventListener('mouseenter', e=>{ tip.textContent = el.dataset.tip; tip.style.opacity = 1; });
+    el.addEventListener('mousemove', e=>{
+      tip.style.left = Math.min(e.clientX+12, window.innerWidth-tip.offsetWidth-8)+'px';
+      tip.style.top = (e.clientY-32)+'px'; });
+    el.addEventListener('mouseleave', ()=>{ tip.style.opacity = 0; });
+  });
+}
+</script>

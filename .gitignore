@@ -1,0 +1,37 @@
+__pycache__/
+*.pyc
+config.yaml
+data/*.db
+data/*.db-*
+bills_raw/
+.DS_Store
+web/data.json
+config.yaml
+data/*.db
+data/*.db-*
+bills_raw/
+web/data.json
+*.pyc
+__pycache__/
+.DS_Store
+
+# daemon 幂等状态(频繁变动,不入版控)
+data/processed_msgs.json
+
+# 自进化指标日志(append-only,随业务镜像不入版控)
+data/evolution_log.csv
+_zfb_*.csv
+_wx_*.xlsx
+_zfb_yh_6yue.csv
+
+# Claude Code 会话工作目录（worktree/设置）
+.claude/
+
+# 敲背截图速记：截图与过程产物不入库
+data/quick_captures/
+work/
+
+# 脱敏工具的真实映射表与禁词表（含真实姓名/凭证串，绝不入库）
+# 仓库里只保留 config/sanitize-map.example.json 作为结构模板
+config/sanitize-map.json
+config/forbidden-words.txt

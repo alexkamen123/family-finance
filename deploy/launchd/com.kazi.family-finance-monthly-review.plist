@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.kazi.family-finance-monthly-review</string>
+
+  <!-- 每月 1 号 09:30 触发一次月度复盘 + 对账，结尾自动写 evolution_log.csv -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>$HOME/Projects/family-finance/deploy/launchd/run_monthly_review.sh</string>
+  </array>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Day</key><integer>1</integer>
+    <key>Hour</key><integer>9</integer>
+    <key>Minute</key><integer>30</integer>
+  </dict>
+
+  <key>WorkingDirectory</key><string>$HOME/Projects/family-finance</string>
+
+  <!-- 代理环境：与机器全局一致(Privoxy:8118)，localhost/飞书域名直连不走代理 -->
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HTTPS_PROXY</key><string>http://127.0.0.1:8118</string>
+    <key>HTTP_PROXY</key><string>http://127.0.0.1:8118</string>
+    <key>NO_PROXY</key><string>localhost,127.0.0.1,.feishu.cn,.larksuite.com,.moonshot.cn,.kimi.com,.minimaxi.com</string>
+    <key>PATH</key><string>$HOME/opt/anaconda3/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+
+  <!-- 只在触发时跑一次，跑完即退；不常驻 -->
+  <key>RunAtLoad</key><false/>
+  <key>StandardOutPath</key><string>/tmp/family-finance-monthly-review.log</string>
+  <key>StandardErrorPath</key><string>/tmp/family-finance-monthly-review.err</string>
+</dict>
+</plist>

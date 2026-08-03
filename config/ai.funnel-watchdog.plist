@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Funnel 看门狗：每10分钟探测公网通路，连续失败自动重启 tailscaled+webhook告警；
+     兼职周日周报送达自检。安装：cp 到 ~/Library/LaunchAgents 后 launchctl load -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ai.funnel-watchdog</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>$HOME/Projects/family-finance/core/funnel-watchdog.sh</string>
+  </array>
+  <key>StartInterval</key><integer>600</integer>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>/tmp/funnel-watchdog.log</string>
+  <key>StandardErrorPath</key><string>/tmp/funnel-watchdog.err</string>
+</dict>
+</plist>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 省钱周报：每周日 21:00 发账单群（承诺卡子弹图+归因文字，2026-07-13 起取代纯文本速记周报，
+     速记统计并入脚注）。安装：cp 到 ~/Library/LaunchAgents 后 launchctl unload+load -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ai.quick-capture-weekly</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>$HOME/opt/anaconda3/bin/python3</string>
+    <string>analysis/weekly_review.py</string>
+  </array>
+  <key>WorkingDirectory</key><string>$HOME/Projects/family-finance</string>
+  <key>StartCalendarInterval</key>
+  <dict><key>Weekday</key><integer>0</integer><key>Hour</key><integer>21</integer><key>Minute</key><integer>0</integer></dict>
+  <key>StandardOutPath</key><string>/tmp/quick-capture-weekly.log</string>
+  <key>StandardErrorPath</key><string>/tmp/quick-capture-weekly.err</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>NO_PROXY</key><string>localhost,127.0.0.1,.feishu.cn,.larksuite.com</string>
+    <!-- lark-channel-bridge 在 npm-global；launchd 默认 PATH 找不到（7/19 第2期没发出去的根因） -->
+    <key>PATH</key><string>$HOME/.npm-global/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+</dict>
+</plist>

@@ -1,0 +1,15 @@
+{
+  "_note": "账单录入群配置。户主B个人版跨租户→须用外部群；群建好后把 chat_id 填进 chats.intake，并在 ~/.lark-channel/workspaces.json 加 chat_id→本工作区映射",
+  "chats": {
+    "intake": "oc_YOUR_CHAT_ID",
+    "receipt": "oc_YOUR_CHAT_ID"
+  },
+  "base": {
+    "app_token": "YOUR_BASE_APP_TOKEN",
+    "table_id": "tblYOUR_TABLE_ID"
+  },
+  "owners": {
+    "户主A": "发起人/主信息管理",
+    "户主B": "户主B，飞书个人版(不同租户)，外部群成员"
+  }
+}

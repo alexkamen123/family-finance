@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 敲背截图速记接收服务。安装：
+     cp config/ai.quick-capture.plist ~/Library/LaunchAgents/ && launchctl load ~/Library/LaunchAgents/ai.quick-capture.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ai.quick-capture</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>$HOME/opt/anaconda3/bin/python3</string>
+    <string>core/quick_capture_server.py</string>
+  </array>
+  <key>WorkingDirectory</key><string>$HOME/Projects/family-finance</string>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>/tmp/quick-capture.log</string>
+  <key>StandardErrorPath</key><string>/tmp/quick-capture.err</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <!-- launchd 默认 PATH 缺 npm-global(claude/lark-channel-bridge) 和 /usr/local/bin(node)，
+         少任一个都会让识别或回执静默失败（2026-07-12 两次实测坑） -->
+    <key>PATH</key><string>$HOME/.npm-global/bin:/usr/local/bin:$HOME/opt/anaconda3/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HTTPS_PROXY</key><string>http://127.0.0.1:8118</string>
+    <key>HTTP_PROXY</key><string>http://127.0.0.1:8118</string>
+    <key>NO_PROXY</key><string>localhost,127.0.0.1,.feishu.cn,.larksuite.com</string>
+  </dict>
+</dict>
+</plist>
