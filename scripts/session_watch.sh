@@ -10,7 +10,9 @@ set -euo pipefail
 
 CHAT="oc_YOUR_CHAT_ID"   # 账单录入群
 SESS="$HOME/.lark-channel/sessions.json"
-TRANS_DIR="$HOME/.claude-bridge/projects/-Users-zhouyihao-Projects-family-finance"
+# transcript 目录名 = 项目绝对路径把 / 换成 -（Claude Code 的编码规则），动态生成避免写死用户名
+PROJ_DIR="${PROJ_DIR:-$HOME/Projects/family-finance}"
+TRANS_DIR="$HOME/.claude-bridge/projects/$(printf '%s' "$PROJ_DIR" | tr '/' '-')"
 LOG="$HOME/.lark-channel/logs/session_watch.log"
 MAX_MB=5
 IDLE_MIN=30
